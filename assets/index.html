@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <title>Weather</title>
+    <style>
+        #forecast-items-container {
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+        #forecast-items-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        #forecast-items-container::-webkit-scrollbar-track {
+            background: rgb(0, 0, 0, 0.1);
+            border-radius: 99px;
+        }
+        #forecast-items-container::-webkit-scrollbar-thumb {
+            background: rgb(0, 0, 0, 0.15);
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body style="background: url(bg.jpg); width: 100%; height: 100vh; background-position: bottom; background-size: cover; backdrop-filter: blur(13px);">
+    <div class="flex justify-center items-center min-h-screen px-4 sm:px-0">
+        <main class="w-full max-w-[400px] sm:w-[400px] h-auto sm:h-[496px] shadow-md mt-[30px] rounded-md"
+            style="backdrop-filter: blur(100px); z-index: 1; background: linear-gradient(to top, rgba(0,0,0,0.15), rgba(255,255,255,0.15));">
+
+            <header class="pt-[20px] px-[10px] relative mb-[25px]">
+                <input id="CityInput" class="w-full py-[10px] px-[16px] rounded-[99px] border-solid border-[3px] border-transparent text-white font-semibold focus:outline-none focus:border-white transition-all" 
+                    style="background: rgba(0,0,0,0.15); transition: 0.25s border; padding-right: 45px;" 
+                    type="text" placeholder="Search City">
+                <button id="searchBtn" class="absolute right-[30px] top-[60%]" style="transform: translateY(-30%); cursor: pointer;">
+                    <i style="color: white;" class="fi fi-rr-search"></i>
+                </button>
+            </header> 
+
+            <section id="Weather-info" class="flex flex-col gap-[25px]" style="display: none;">
+                <div class="flex justify-between items-center px-[1rem] flex-wrap gap-2 sm:gap-0">
+                    <div class="flex gap-[5px] items-center">
+                        <i style="color: white; font-size: 25px;" class="fi fi-rr-marker"></i>
+                        <h4 id="country-txt" class="text-white font-bold text-[1rem]">Jakarta</h4>
+                    </div>
+                    <h5 id="current-date-txt" class="text-white text-[1rem]">Wed, 07 Aug</h5>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center px-[1rem] text-center sm:text-right">
+                    <img id="Weather-summary-img" src="weather/clouds.svg" alt="" class="w-[120px] h-[120px] mx-auto sm:mx-0 mb-4 sm:mb-0">
+                    <div>
+                        <h1 id="temp-txt" class="text-[1.5rem] text-white font-semibold">29°C</h1>
+                        <h3 id="condition-txt" class="text-[1.3rem] text-white font-semibold">Clouds</h3>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between text-white px-[2rem] gap-6 sm:gap-0">
+                    <div class="flex items-center gap-[6px] justify-center sm:justify-start">
+                        <i style="font-size: 23px;" class="fi fi-rr-raindrops"></i>
+                        <div>
+                            <h5>Humidity</h5>
+                            <h5 id="Humidity-value-txt" class="font-semibold">55%</h5>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-[6px] justify-center sm:justify-start">
+                        <i style="font-size: 23px;" class="fi fi-rr-wind"></i>
+                        <div>
+                            <h5>Wind Speed</h5>
+                            <h5 id="wind-value-txt" class="font-semibold">2 M/s</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="forecast-items-container" class="flex gap-[15px] justify-start sm:justify-center px-4 sm:px-0"></div>
+            </section>
+
+            <section id="search-city" class="flex flex-col items-center text-center gap-[15px] mt-[15%]">
+                <img class="h-[180px] w-fit" src="message/search-city.png" alt="">
+                <h1 class="text-white text-[1.4rem] font-bold">Search City</h1>
+                <h4 class="text-[19px] text-white">Find out the Weather condition <br> of the city</h4>
+            </section>
+
+            <section id="non-found" class="flex flex-col items-center text-center gap-[15px] mt-[15%]" style="display: none;">
+                <img class="h-[180px] w-fit" src="message/not-found.png" alt="">
+                <h1 class="text-white text-[1.4rem] font-bold">Not Found</h1>
+                <h4 class="text-[19px] text-white">Could not find weather data<br>for that city.</h4>
+            </section>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
